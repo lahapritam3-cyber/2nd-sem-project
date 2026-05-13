@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telemedicine Access for Rural Healthcare in Nabha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#f5f9ff;
+      color:#222;
+      overflow-x:hidden;
+    }
+
+    header{
+      width:100%;
+      min-height:100vh;
+      background:linear-gradient(135deg,#0f172a,#1e3a8a,#0ea5e9);
+      color:white;
+      position:relative;
+      overflow:hidden;
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:25px 8%;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(0,0,0,0.15);
+      backdrop-filter:blur(10px);
+    }
+
+    nav h1{
+      font-size:28px;
+      font-weight:700;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:25px;
+    }
+
+    nav ul li a{
+      color:white;
+      text-decoration:none;
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    nav ul li a:hover{
+      color:#7dd3fc;
+    }
+
+    .hero{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:70px 8%;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      max-width:600px;
+      animation:slideIn 1.5s ease;
+    }
+
+    .hero-text h2{
+      font-size:60px;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .hero-text p{
+      font-size:18px;
+      line-height:1.8;
+      margin-bottom:25px;
+    }
+
+    .btn{
+      padding:14px 28px;
+      border:none;
+      border-radius:40px;
+      background:#38bdf8;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.4s;
+      text-decoration:none;
+      display:inline-block;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover{
+      background:white;
+      color:#0f172a;
+      transform:translateY(-5px);
+    }
+
+    .hero-img img{
+      width:500px;
+      max-width:100%;
+      animation:float 4s ease-in-out infinite;
+    }
+
+    section{
+      padding:90px 8%;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .title h2{
+      font-size:42px;
+      color:#0f172a;
+      margin-bottom:15px;
+    }
+
+    .title p{
+      color:#555;
+      font-size:17px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:white;
+      padding:35px;
+      border-radius:22px;
+      transition:0.4s;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      background:linear-gradient(135deg,#dbeafe,#f0f9ff);
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      color:#1d4ed8;
+      font-size:24px;
+    }
+
+    .card p{
+      line-height:1.8;
+      color:#444;
+    }
+
+    .problem-solution{
+      display:flex;
+      gap:40px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .box{
+      flex:1;
+      min-width:300px;
+      background:white;
+      padding:35px;
+      border-radius:25px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .box h3{
+      margin-bottom:20px;
+      color:#0f172a;
+      font-size:30px;
+    }
+
+    .box ul{
+      padding-left:20px;
+    }
+
+    .box ul li{
+      margin-bottom:12px;
+      line-height:1.8;
+    }
+
+    .impact{
+      background:linear-gradient(135deg,#0ea5e9,#1d4ed8);
+      color:white;
+      border-radius:30px;
+      text-align:center;
+      padding:70px 30px;
+    }
+
+    .impact h2{
+      font-size:45px;
+      margin-bottom:20px;
+    }
+
+    .impact p{
+      font-size:18px;
+      max-width:900px;
+      margin:auto;
+      line-height:1.9;
+    }
+
+    .stats{
+      margin-top:50px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
+
+    .stat-box{
+      background:rgba(255,255,255,0.15);
+      padding:30px;
+      border-radius:20px;
+      backdrop-filter:blur(8px);
+    }
+
+    .stat-box h3{
+      font-size:45px;
+    }
+
+    .team{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .member{
+      background:white;
+      border-radius:25px;
+      overflow:hidden;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      transition:0.4s;
+    }
+
+    .member:hover{
+      transform:scale(1.03);
+    }
+
+    .member img{
+      width:100%;
+      height:250px;
+      object-fit:cover;
+    }
+
+    .member-content{
+      padding:25px;
+      text-align:center;
+    }
+
+    .member-content h3{
+      color:#1d4ed8;
+      margin-bottom:10px;
+    }
+
+    .contact{
+      background:#0f172a;
+      color:white;
+      border-radius:30px;
+      padding:60px;
+      text-align:center;
+    }
+
+    .contact h2{
+      font-size:40px;
+      margin-bottom:20px;
+    }
+
+    .contact form{
+      margin-top:35px;
+      display:grid;
+      gap:20px;
+      max-width:700px;
+      margin-inline:auto;
+    }
+
+    .contact input,
+    .contact textarea{
+      padding:16px;
+      border:none;
+      border-radius:15px;
+      outline:none;
+      font-size:16px;
+    }
+
+    .contact button{
+      padding:15px;
+      border:none;
+      border-radius:15px;
+      background:#38bdf8;
+      color:white;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.4s;
+    }
+
+    .contact button:hover{
+      background:white;
+      color:#0f172a;
+    }
+
+    footer{
+      background:#020617;
+      color:white;
+      text-align:center;
+      padding:25px;
+      margin-top:40px;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0px);} 
+      50%{transform:translateY(-20px);} 
+      100%{transform:translateY(0px);} 
+    }
+
+    @keyframes slideIn{
+      from{
+        opacity:0;
+        transform:translateX(-60px);
+      }
+      to{
+        opacity:1;
+        transform:translateX(0px);
+      }
+    }
+
+    @media(max-width:900px){
+      .hero{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .hero-text h2{
+        font-size:42px;
+      }
+
+      nav ul{
+        display:none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <h1>TeleMedicine Nabha</h1>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#solution">Solution</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-text">
+      <h2>Telemedicine Access for Rural Healthcare in Nabha</h2>
+      <p>
+        A smart healthcare initiative designed to improve medical access in rural areas of Nabha through digital consultation, online appointments, remote diagnosis, and healthcare awareness.
+      </p>
+      <a href="#about" class="btn">Explore Project</a>
+    </div>
+
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1000&auto=format&fit=crop" alt="Healthcare">
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="title">
+    <h2>About the Project</h2>
+    <p>Digital healthcare transformation for rural communities.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Objective</h3>
+      <p>
+        To provide affordable and accessible healthcare services to villagers in Nabha using telemedicine platforms and digital communication technologies.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Vision</h3>
+      <p>
+        Creating a healthier rural society where every citizen can connect with doctors and specialists without traveling long distances.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Mission</h3>
+      <p>
+        To bridge the gap between rural patients and urban medical facilities using internet-enabled healthcare systems.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="title">
+    <h2>Key Services</h2>
+    <p>Healthcare facilities offered through telemedicine.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Online Consultation</h3>
+      <p>
+        Patients can consult doctors through video calls and mobile applications from their villages.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Digital Prescription</h3>
+      <p>
+        Doctors can generate and send prescriptions digitally for quick medicine access.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Health Monitoring</h3>
+      <p>
+        Remote monitoring devices help track blood pressure, sugar levels, and heart rate.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Emergency Support</h3>
+      <p>
+        Emergency tele-support helps patients connect instantly with healthcare professionals.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="solution">
+  <div class="title">
+    <h2>Problems & Solutions</h2>
+    <p>Understanding the healthcare challenges in rural Nabha.</p>
+  </div>
+
+  <div class="problem-solution">
+    <div class="box">
+      <h3>Problems</h3>
+      <ul>
+        <li>Lack of hospitals and specialist doctors in villages.</li>
+        <li>Long travel distance for treatment.</li>
+        <li>High healthcare expenses for rural families.</li>
+        <li>Poor awareness about preventive healthcare.</li>
+        <li>Delay in diagnosis and treatment.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h3>Solutions</h3>
+      <ul>
+        <li>Village telemedicine centers with internet facilities.</li>
+        <li>Mobile healthcare vans with digital devices.</li>
+        <li>Affordable online consultations with doctors.</li>
+        <li>Health awareness campaigns and workshops.</li>
+        <li>24/7 emergency digital healthcare support.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="impact">
+    <h2>Expected Impact</h2>
+    <p>
+      This project aims to improve healthcare quality, reduce medical expenses, increase health awareness, and provide faster diagnosis for rural citizens of Nabha. Telemedicine can transform healthcare accessibility and improve overall living standards.
+    </p>
+
+    <div class="stats">
+      <div class="stat-box">
+        <h3>80%</h3>
+        <p>Reduction in travel for medical consultation</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>24/7</h3>
+        <p>Digital healthcare support availability</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>1000+</h3>
+        <p>Expected rural beneficiaries</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>50+</h3>
+        <p>Doctors connected through telemedicine</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="title">
+    <h2>Project Team</h2>
+    <p>Dedicated members working for digital healthcare innovation.</p>
+  </div>
+
+  <div class="team">
+    <div class="member">
+      <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=1000&auto=format&fit=crop" alt="Doctor">
+      <div class="member-content">
+        <h3>Healthcare Expert</h3>
+        <p>Medical consultation and patient support specialist.</p>
+      </div>
+    </div>
+
+    <div class="member">
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1000&auto=format&fit=crop" alt="Developer">
+      <div class="member-content">
+        <h3>Technology Team</h3>
+        <p>Responsible for app development and digital infrastructure.</p>
+      </div>
+    </div>
+
+    <div class="member">
+      <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1000&auto=format&fit=crop" alt="Volunteer">
+      <div class="member-content">
+        <h3>Community Volunteers</h3>
+        <p>Helping rural citizens understand and use telemedicine services.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="title">
+    <h2>AI Healthcare Assistant</h2>
+    <p>Smart AI chatbot support for rural patients.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>24/7 AI Chat Support</h3>
+      <p>
+        Villagers can share symptoms and health problems with the AI healthcare assistant to receive basic medical guidance and appointment suggestions instantly.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Language Friendly</h3>
+      <p>
+        The chatbot supports English, Hindi, and Punjabi communication to help rural patients interact comfortably.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Smart Appointment Booking</h3>
+      <p>
+        AI automatically recommends nearby doctors, specialists, and nursing homes according to patient symptoms.
+      </p>
+    </div>
+  </div>
+
+  <div style="margin-top:50px;background:white;padding:35px;border-radius:25px;box-shadow:0 10px 25px rgba(0,0,0,0.08)">
+    <h3 style="margin-bottom:20px;color:#1d4ed8;font-size:28px;">AI Health Chat Demo</h3>
+
+    <div style="background:#f1f5f9;padding:20px;border-radius:18px;margin-bottom:15px;">
+      <strong>Patient:</strong> I have fever and headache for two days.
+    </div>
+
+    <div style="background:#dbeafe;padding:20px;border-radius:18px;">
+      <strong>AI Assistant:</strong> You may have a viral infection or seasonal fever. Please drink water regularly and consult a doctor if symptoms continue for more than 48 hours. Recommended doctors and nearby nursing homes are shown below.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="title">
+    <h2>Recommended Doctors</h2>
+    <p>Specialist doctors connected through the telemedicine network.</p>
+  </div>
+
+  <div class="team">
+    <div class="member">
+      <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=1000&auto=format&fit=crop" alt="Doctor">
+      <div class="member-content">
+        <h3>Dr. Amanpreet Singh</h3>
+        <p>General Physician & Telemedicine Specialist</p>
+      </div>
+    </div>
+
+    <div class="member">
+      <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=1000&auto=format&fit=crop" alt="Doctor">
+      <div class="member-content">
+        <h3>Dr. Harleen Kaur</h3>
+        <p>Child Specialist & Rural Health Consultant</p>
+      </div>
+    </div>
+
+    <div class="member">
+      <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=1000&auto=format&fit=crop" alt="Doctor">
+      <div class="member-content">
+        <h3>Dr. Rajdeep Sharma</h3>
+        <p>Heart & Diabetes Care Specialist</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="title">
+    <h2>Affiliated Nursing Homes & Hospitals</h2>
+    <p>Healthcare partners connected with the project.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Nabha Care Nursing Home</h3>
+      <p>
+        Emergency healthcare support, telemedicine consultation rooms, and digital patient monitoring services.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Punjab Rural Health Center</h3>
+      <p>
+        Connected with specialist doctors and diagnostic services for rural citizens.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>City Life Hospital</h3>
+      <p>
+        Advanced treatment facilities with remote healthcare consultation support.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="title">
+    <h2>Technology Used</h2>
+    <p>Modern technologies powering telemedicine access.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Artificial Intelligence</h3>
+      <p>
+        AI helps analyze patient symptoms, provide guidance, and suggest doctors.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Cloud Database</h3>
+      <p>
+        Secure cloud storage maintains patient records and consultation history.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Video Conferencing</h3>
+      <p>
+        Real-time doctor consultation through mobile and web applications.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>IoT Healthcare Devices</h3>
+      <p>
+        Smart devices monitor patient vitals like heart rate, oxygen, and blood pressure.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="impact">
+    <h2>Future Development Plan</h2>
+    <p>
+      The project aims to expand telemedicine services to more villages across Punjab with ambulance tracking, AI disease prediction, mobile healthcare applications, electronic health records, and government healthcare integration.
+    </p>
+
+    <div class="stats">
+      <div class="stat-box">
+        <h3>25+</h3>
+        <p>Villages targeted for expansion</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>10K+</h3>
+        <p>Expected future patients</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>95%</h3>
+        <p>Healthcare accessibility goal</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <h2>Contact & Feedback</h2>
+    <p>
+      Connect with us to support digital healthcare initiatives in rural Nabha.
+    </p>
+
+    <form>
+      <input type="text" placeholder="Enter Your Name" required>
+      <input type="email" placeholder="Enter Your Email" required>
+      <textarea rows="6" placeholder="Write your message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>
+    © 2026 Telemedicine Access for Rural Healthcare in Nabha | Designed for Academic Project Presentation.
+  </p>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section');
+
+  window.addEventListener('scroll',()=>{
+    sections.forEach(section=>{
+      const top = window.scrollY;
+      const offset = section.offsetTop - 300;
+      if(top > offset){
+        section.style.opacity = 1;
+        section.style.transform = 'translateY(0px)';
+      }
+    })
+  })
+
+  sections.forEach(section=>{
+    section.style.opacity = 0;
+    section.style.transform = 'translateY(60px)';
+    section.style.transition = '1s';
+  })
+</script>
+
+</body>
+</html>
